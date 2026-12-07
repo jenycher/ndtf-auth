@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Req, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, Post, Req, UseGuards } from "@nestjs/common";
 import { AuthService } from "../auth/auth.service";
 import { JwtAuthGuard } from "../auth/jwt.auth.guard";
 import { SignupDto } from "../dto/signup.dto";
@@ -16,6 +16,7 @@ export class UsersController {
 
   /** Задание 1. Аутентификация пользователей (выдача JWT). */
   @Post("signin")
+  @HttpCode(200)
   async signin(@Body() dto: SigninDto) {
     return await this.authService.signin(dto);
   }

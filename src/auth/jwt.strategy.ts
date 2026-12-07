@@ -1,18 +1,22 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import { ExtractJwt, Strategy } from "passport-jwt";
 import { PassportStrategy } from "@nestjs/passport";
 import { UsersService } from "../users/users.service";
-import { jwtConstants } from "./constants";
 
 /**
  * Задание 2. Собственная JWT-стратегия с использованием Passport.
+ * Секрет читается через ConfigService, а не при импорте constants.ts.
  */
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(private usersService: UsersService) {
+  constructor(
+    private usersService: UsersService,
+    configService: ConfigService
+  ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      secretOrKey: jwtConstants.secret,
+      secretOrKey: configService.get<string>("JWT_SECRET"),
     });
   }
 
